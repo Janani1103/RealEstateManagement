@@ -1,0 +1,74 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{B1AD84D3-AAAE-4CE8-AB68-C265FB3CEEEF}|RealEstateManagement\\RealEstateManagement.csproj|c:\\users\\user\\downloads\\realestatemanagement\\realestatemanagement\\salesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1AD84D3-AAAE-4CE8-AB68-C265FB3CEEEF}|RealEstateManagement\\RealEstateManagement.csproj|solutionrelative:realestatemanagement\\salesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1AD84D3-AAAE-4CE8-AB68-C265FB3CEEEF}|RealEstateManagement\\RealEstateManagement.csproj|c:\\users\\user\\downloads\\realestatemanagement\\realestatemanagement\\salesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{B1AD84D3-AAAE-4CE8-AB68-C265FB3CEEEF}|RealEstateManagement\\RealEstateManagement.csproj|solutionrelative:realestatemanagement\\salesform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{B1AD84D3-AAAE-4CE8-AB68-C265FB3CEEEF}|RealEstateManagement\\RealEstateManagement.csproj|c:\\users\\user\\downloads\\realestatemanagement\\realestatemanagement\\ownerform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1AD84D3-AAAE-4CE8-AB68-C265FB3CEEEF}|RealEstateManagement\\RealEstateManagement.csproj|solutionrelative:realestatemanagement\\ownerform.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "SalesForm.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\RealEstateManagement\\SalesForm.cs",
+              "RelativeDocumentMoniker": "RealEstateManagement\\SalesForm.cs",
+              "ToolTip": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\RealEstateManagement\\SalesForm.cs",
+              "RelativeToolTip": "RealEstateManagement\\SalesForm.cs",
+              "ViewState": "AgIAAD4AAAAAAAAAAAAswBMAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T15:57:17.903Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SalesForm.cs [Design]",
+              "DocumentMoniker": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\RealEstateManagement\\SalesForm.cs",
+              "RelativeDocumentMoniker": "RealEstateManagement\\SalesForm.cs",
+              "ToolTip": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\RealEstateManagement\\SalesForm.cs [Design]",
+              "RelativeToolTip": "RealEstateManagement\\SalesForm.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T15:57:08.149Z",
+              "EditorCaption": " [Design]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "OwnerForm.Designer.cs",
+              "DocumentMoniker": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\RealEstateManagement\\OwnerForm.Designer.cs",
+              "RelativeDocumentMoniker": "RealEstateManagement\\OwnerForm.Designer.cs",
+              "ToolTip": "C:\\Users\\USER\\Downloads\\RealEstateManagement\\RealEstateManagement\\OwnerForm.Designer.cs",
+              "RelativeToolTip": "RealEstateManagement\\OwnerForm.Designer.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-08-12T15:49:48.475Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
