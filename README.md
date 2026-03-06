@@ -14,13 +14,12 @@ A **Windows Forms desktop application** built with **C# and .NET**, designed to 
 - [Prerequisites](#prerequisites)
 - [Getting Started](#getting-started)
 - [Usage](#usage)
-- [Screenshots](#screenshots)
 
 ---
 
 ## 📖 About the Project
 
-The **Real Estate Management System** is a desktop application developed to help real estate agencies manage their day-to-day operations efficiently. It covers the full lifecycle — from registering property owners and listing properties, to managing client inquiries and recording property sales — all backed by a **SQL Server** database.
+The **Real Estate Management System** is a desktop application developed to help real estate agencies manage their day-to-day operations efficiently. It covers the full lifecycle — from registering property owners and listing properties, to managing client inquiries and recording property sales — all backed by a **SQL Server** database. The UI is powered by a custom **ThemeManager** for a sleek, modern look.
 
 ---
 
@@ -61,7 +60,7 @@ The **Real Estate Management System** is a desktop application developed to help
 |--------------------|----------------------------------|
 | **Language**       | C# (.NET Framework)              |
 | **UI Framework**   | Windows Forms (WinForms)         |
-| **Database**       | Microsoft SQL Server Express     |
+| **Database**       | Microsoft SQL Server LocalDB / Express |
 | **Reporting**      | Microsoft RDLC Report Viewer     |
 | **ORM/Data**       | ADO.NET (`SqlConnection`, `SqlDataAdapter`, `DataTable`) |
 | **IDE**            | Visual Studio                    |
@@ -113,15 +112,17 @@ The application connects to a SQL Server database called **`RealEstateDB`** with
 
 ## 📁 Project Structure
 
-```
+```text
 RealEstateManagement/
 │
 ├── RealEstateManagement.sln          # Visual Studio Solution file
 │
 └── RealEstateManagement/
     ├── Program.cs                    # Application entry point
-    ├── Form1.cs / Form1.Designer.cs  # Home Page (main navigation hub)
+    ├── DatabaseConfig.cs             # Centralized database connection string
+    ├── ThemeManager.cs               # Modern UI styling engine
     │
+    ├── Form1.cs                      # Home Page (main navigation hub)
     ├── PropertyForm.cs               # Property management form
     ├── OwnerForm.cs                  # Owner management form
     ├── ClientForm.cs                 # Client management form
@@ -145,8 +146,7 @@ RealEstateManagement/
 Before running this application, ensure you have the following installed:
 
 - [Visual Studio 2019/2022](https://visualstudio.microsoft.com/) (with .NET desktop development workload)
-- [SQL Server Express](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
-- [SQL Server Management Studio (SSMS)](https://aka.ms/ssmsfullsetup) *(optional but recommended)*
+- [SQL Server Express or LocalDB](https://www.microsoft.com/en-us/sql-server/sql-server-downloads)
 - Microsoft Report Viewer (RDLC) runtime
 
 ---
@@ -162,72 +162,42 @@ cd RealEstateManagement
 
 ### 2. Set Up the Database
 
-Open **SQL Server Management Studio** and run the following SQL script to create the database and tables:
+You can easily set up the database using Visual Studio's built-in **SQL Server Object Explorer**:
+
+1. Open **View** -> **SQL Server Object Explorer** in Visual Studio.
+2. Expand `(localdb)\MSSQLLocalDB` -> **Databases**.
+3. Right-click **Databases** -> **Add New Database** and name it `RealEstateDB`.
+4. Right-click `RealEstateDB` -> **New Query** and run the following script:
 
 ```sql
-CREATE DATABASE RealEstateDB;
-GO
-
-USE RealEstateDB;
-GO
-
-CREATE TABLE Owner (
-    Id      VARCHAR(10)  PRIMARY KEY,
-    Name    VARCHAR(100) NOT NULL,
-    Phone   VARCHAR(20),
-    Email   VARCHAR(100),
-    Address TEXT
-);
-
-CREATE TABLE Property (
-    Id      VARCHAR(10)  PRIMARY KEY,
-    Type    VARCHAR(50),
-    Size    DECIMAL(10, 2),
-    Owner   VARCHAR(10)  REFERENCES Owner(Id),
-    Price   DECIMAL(15, 2),
-    Address TEXT
-);
-
-CREATE TABLE Client (
-    Id      VARCHAR(10)  PRIMARY KEY,
-    Name    VARCHAR(100) NOT NULL,
-    Phone   VARCHAR(20),
-    Email   VARCHAR(100),
-    Address TEXT
-);
-
-CREATE TABLE Sale (
-    Id         VARCHAR(10)  PRIMARY KEY,
-    ClientId   VARCHAR(10)  REFERENCES Client(Id),
-    PropertyId VARCHAR(10)  REFERENCES Property(Id),
-    Price      DECIMAL(15, 2),
-    Date       DATETIME
-);
+CREATE TABLE Owner (Id VARCHAR(10) PRIMARY KEY, Name VARCHAR(100) NOT NULL, Phone VARCHAR(20), Email VARCHAR(100), Address TEXT);
+CREATE TABLE Property (Id VARCHAR(10) PRIMARY KEY, Type VARCHAR(50), Size DECIMAL(10, 2), Owner VARCHAR(10) REFERENCES Owner(Id), Price DECIMAL(15, 2), Address TEXT);
+CREATE TABLE Client (Id VARCHAR(10) PRIMARY KEY, Name VARCHAR(100) NOT NULL, Phone VARCHAR(20), Email VARCHAR(100), Address TEXT);
+CREATE TABLE Sale (Id VARCHAR(10) PRIMARY KEY, ClientId VARCHAR(10) REFERENCES Client(Id), PropertyId VARCHAR(10) REFERENCES Property(Id), Price DECIMAL(15, 2), Date DATETIME);
 ```
 
 ### 3. Configure the Connection String
 
-The application uses SQL Server Express with **Windows Authentication**. The default connection string in each form is:
+The application uses a centralized configuration file. If your SQL server instance differs from `(localdb)\MSSQLLocalDB`, simply update it in **one place**:
 
+File: `RealEstateManagement/DatabaseConfig.cs`
+```csharp
+public static readonly string ConnectionString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=RealEstateDB;Integrated Security=True";
 ```
-Data Source=.\SQLEXPRESS; Initial Catalog=RealEstateDB; Integrated Security=True
-```
-
-> ⚠️ **Note:** If your SQL Server instance name is different, update the `connectionString` variable in each form file (`ClientForm.cs`, `OwnerForm.cs`, `PropertyForm.cs`, `SalesForm.cs`, `ReportForm.cs`).
 
 ### 4. Update the Report Path
 
-In `ReportForm.cs`, update the RDLC report path to match your local machine:
+In `ReportForm.cs`, update the RDLC report path to match where you saved the project on your machine:
 
 ```csharp
-reportViewer1.LocalReport.ReportPath = @"YOUR_LOCAL_PATH\RealEstateManagement\SalesReport.rdlc";
+reportViewer1.LocalReport.ReportPath = @"C:\Path\To\Your\RealEstateManagement\RealEstateManagement\SalesReport.rdlc";
 ```
 
 ### 5. Build and Run
 
-1. Open `RealEstateManagement.sln` in **Visual Studio**
-2. Restore NuGet packages if prompted
-3. Press **F5** or click **Start** to build and run the application
+1. Open `RealEstateManagement.sln` in **Visual Studio**.
+2. Go to **Build** -> **Rebuild Solution** to restore NuGet packages.
+3. Press **F5** or click **Start** to run the application.
 
 ---
 
@@ -241,24 +211,6 @@ reportViewer1.LocalReport.ReportPath = @"YOUR_LOCAL_PATH\RealEstateManagement\Sa
 | **Clients**    | Click "Client" on Home Page              | Add, Edit, Delete, Save                    |
 | **Sales**      | Click "Sale" on Home Page                | Record a sale, Search client/property      |
 | **Reports**    | Click "Report" on Home Page              | View RDLC sales reports, Print             |
-
----
-
-## 📸 Screenshots
-
-> *(Add screenshots of each form here once the application is running)*
-
-| Home Page | Property Form |
-|-----------|---------------|
-| *(screenshot)* | *(screenshot)* |
-
-| Owner Form | Sales Form |
-|------------|------------|
-| *(screenshot)* | *(screenshot)* |
-
-| Client Form | Report Viewer |
-|-------------|---------------|
-| *(screenshot)* | *(screenshot)* |
 
 ---
 
@@ -289,5 +241,3 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 > Built with ❤️ using C# Windows Forms and SQL Server
-#   R e a l E s t a t e M a n a g e m e n t  
- 
